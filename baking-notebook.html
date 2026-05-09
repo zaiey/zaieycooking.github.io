@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>烘培新手大全</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:           #F8F7F4;
+    --surface:      #FFFFFF;
+    --surface-2:    #F3F2EE;
+    --accent:       #BF8C5A;
+    --accent-bg:    #F5EDE1;
+    --accent-dark:  #8A5E30;
+    --rose:         #C98A94;
+    --rose-bg:      #FAF0F1;
+    --sage:         #7EA882;
+    --sage-bg:      #EDF4EE;
+    --lavender:     #9189BE;
+    --lavender-bg:  #F1EFF9;
+    --text:         #38302A;
+    --text-2:       #7A6A5C;
+    --text-3:       #B0A090;
+    --border:       rgba(120,100,80,0.1);
+    --border-2:     rgba(120,100,80,0.18);
+    --shadow-sm:    0 1px 6px rgba(100,80,55,0.06);
+    --shadow:       0 2px 14px rgba(100,80,55,0.08);
+    --shadow-lg:    0 8px 30px rgba(100,80,55,0.13);
+    --r:            10px;
+    --r-lg:         14px;
+  }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ─── Top Navbar ─── */
+  .navbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(248,247,244,0.96);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .navbar-inner {
+    max-width: 1080px; margin: 0 auto;
+    display: flex; align-items: center; gap: 1.75rem;
+    padding: 0 2rem; height: 58px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 0.55rem;
+    flex-shrink: 0; text-decoration: none;
+  }
+  .brand-icon { font-size: 1.35rem; line-height: 1; }
+  .brand-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 0.975rem; font-weight: 600;
+    color: var(--accent-dark); white-space: nowrap;
+  }
+  .nav-sep { width: 1px; height: 18px; background: var(--border-2); flex-shrink: 0; }
+  .nav-links { display: flex; gap: 0.2rem; }
+  .nav-btn {
+    display: flex; align-items: center; gap: 0.35rem;
+    padding: 0.4rem 0.85rem; border-radius: var(--r);
+    font-size: 0.855rem; font-weight: 400;
+    color: var(--text-2); cursor: pointer;
+    border: none; background: none;
+    transition: all 0.16s;
+    font-family: 'Noto Sans SC', sans-serif;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--text); background: var(--surface-2); }
+  .nav-btn.active { color: var(--accent-dark); font-weight: 500; background: var(--accent-bg); }
+  .nav-btn-icon { font-size: 0.95rem; }
+  .nav-action { margin-left: auto; }
+
+  /* ─── Page Wrapper ─── */
+  .page { max-width: 1080px; margin: 0 auto; padding: 2rem 2rem 5rem; }
+
+  /* ─── Buttons ─── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.48rem 1.05rem; border-radius: var(--r);
+    font-size: 0.84rem; font-weight: 500;
+    cursor: pointer; transition: all 0.16s; border: none;
+    font-family: 'Noto Sans SC', sans-serif;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); box-shadow: 0 3px 10px rgba(191,140,90,0.35); }
+  .btn-ghost { background: transparent; color: var(--text-2); border: 1px solid var(--border-2); }
+  .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+
+  /* ─── Section ─── */
+  .section { display: none; animation: fadeUp .22s ease; }
+  .section.active { display: block; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+
+  .page-head {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 1rem;
+    margin-bottom: 1.75rem; flex-wrap: wrap;
+  }
+  .page-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.35rem; font-weight: 600; color: var(--text);
+  }
+  .page-sub { font-size: 0.82rem; color: var(--text-3); margin-top: 0.2rem; }
+
+  /* ─── Stat Cards ─── */
+  .stats { display: grid; gap: 1rem; margin-bottom: 1.75rem; grid-template-columns: repeat(4,1fr); }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: 1.2rem 1.4rem;
+    box-shadow: var(--shadow-sm); transition: all .2s;
+  }
+  .stat-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+  .stat-label { font-size: 0.73rem; color: var(--text-3); margin-bottom: 0.35rem; }
+  .stat-value {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 1.85rem; font-weight: 600; color: var(--text);
+  }
+  .stat-sub { font-size: 0.72rem; color: var(--text-3); margin-top: 0.2rem; }
+
+  /* ─── Alert ─── */
+  .alert {
+    background: #FFFCF6; border: 1px solid #EDD9B8;
+    border-radius: var(--r); padding: 0.8rem 1.1rem;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: flex-start; gap: 0.65rem;
+    font-size: 0.83rem; color: var(--text-2); line-height: 1.6;
+  }
+  .alert strong { color: var(--text); font-weight: 500; }
+
+  /* ─── Sub header ─── */
+  .sub-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .sub-title { font-size: 0.85rem; font-weight: 500; color: var(--text-2); }
+
+  /* ─── Card Grid ─── */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px,1fr)); gap: 1rem; }
+
+  /* ─── Recipe Card ─── */
+  .recipe-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-lg); overflow: hidden; cursor: pointer;
+    transition: all .2s; box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column;
+  }
+  .recipe-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+  .card-stripe { height: 4px; }
+  .s-cake   { background: #E0AEB6; }
+  .s-bread  { background: #D6B48E; }
+  .s-cookie { background: #9EC49E; }
+  .s-other  { background: #ABA4CC; }
+  .card-body { padding: 1rem 1.2rem; flex: 1; }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.4rem; margin-bottom: 0.5rem; }
+  .card-name { font-size: 0.94rem; font-weight: 500; color: var(--text); line-height: 1.4; }
+  .card-date { font-size: 0.7rem; color: var(--text-3); white-space: nowrap; padding-top: 2px; }
+  .card-badges { display: flex; gap: 0.35rem; margin-bottom: 0.6rem; flex-wrap: wrap; }
+  .badge { font-size: 0.68rem; font-weight: 500; padding: 0.15rem 0.55rem; border-radius: 20px; }
+  .b-cake   { background: var(--rose-bg);     color: var(--rose); }
+  .b-bread  { background: var(--accent-bg);   color: var(--accent-dark); }
+  .b-cookie { background: var(--sage-bg);     color: var(--sage); }
+  .b-other  { background: var(--lavender-bg); color: var(--lavender); }
+  .card-notes { font-size: 0.79rem; color: var(--text-2); line-height: 1.55; }
+  .card-improve {
+    font-size: 0.77rem; color: var(--accent-dark);
+    margin-top: 0.7rem; padding-top: 0.7rem;
+    border-top: 1px solid var(--border);
+    display: flex; gap: 0.35rem;
+  }
+  .card-foot {
+    padding: 0.55rem 1.2rem; background: var(--bg);
+    border-top: 1px solid var(--border);
+    display: flex; gap: 0.45rem;
+  }
+  .foot-btn {
+    font-size: 0.73rem; padding: 0.28rem 0.7rem;
+    border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--border-2); background: white;
+    color: var(--text-2); font-family: 'Noto Sans SC', sans-serif;
+    transition: all .15s;
+  }
+  .foot-btn:hover { background: var(--surface-2); color: var(--text); }
+  .foot-btn.del:hover { border-color: #F5C0C4; background: #FFF5F6; color: #B03030; }
+
+  /* ─── Search & Filter ─── */
+  .search-wrap { position: relative; margin-bottom: 1rem; }
+  .search-icon { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); color: var(--text-3); font-size: .88rem; pointer-events: none; }
+  .search-input {
+    width: 100%; padding: .58rem 1rem .58rem 2.3rem;
+    border: 1px solid var(--border-2); border-radius: var(--r);
+    background: var(--surface); color: var(--text);
+    font-size: .86rem; font-family: 'Noto Sans SC', sans-serif;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(191,140,90,.12); }
+  .filter-row { display: flex; gap: .4rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .chip {
+    padding: .28rem .8rem; border-radius: 20px; font-size: .76rem; cursor: pointer;
+    border: 1px solid var(--border-2); background: var(--surface); color: var(--text-2);
+    font-family: 'Noto Sans SC', sans-serif; transition: all .14s;
+  }
+  .chip:hover { color: var(--text); border-color: var(--accent); }
+  .chip.active { background: var(--accent-bg); color: var(--accent-dark); border-color: #D5B48A; font-weight: 500; }
+
+  /* ─── Table ─── */
+  .table-wrap {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-lg); box-shadow: var(--shadow-sm); overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { background: var(--bg); }
+  th {
+    padding: .7rem 1.2rem; text-align: left;
+    font-size: .72rem; font-weight: 500; color: var(--text-3);
+    letter-spacing: .04em; border-bottom: 1px solid var(--border);
+  }
+  td { padding: .85rem 1.2rem; border-bottom: 1px solid var(--border); font-size: .86rem; color: var(--text); vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: #FDFCFA; }
+  .inv-name { font-weight: 500; }
+  .inv-note { font-size: .7rem; color: var(--text-3); margin-top: 2px; }
+  .cat-pill { display: inline-block; font-size: .68rem; padding: .15rem .6rem; border-radius: 20px; font-weight: 500; }
+  .cat-ingredient { background: var(--accent-bg); color: var(--accent-dark); }
+  .cat-tool { background: var(--sage-bg); color: var(--sage); }
+  .stock-wrap { display: flex; align-items: center; gap: .6rem; }
+  .stock-bg { width: 80px; height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; flex-shrink: 0; }
+  .stock-fill { height: 100%; border-radius: 3px; transition: width .4s; }
+  .f-ok  { background: #8EC49A; }
+  .f-low { background: #D6B48E; }
+  .f-out { background: #DFA0A8; }
+  .stock-num { font-size: .86rem; font-weight: 500; min-width: 42px; }
+  .row-actions { display: flex; gap: .35rem; }
+  .icon-btn {
+    width: 29px; height: 29px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border-2); background: white;
+    cursor: pointer; font-size: .82rem; color: var(--text-2);
+    transition: all .14s;
+  }
+  .icon-btn:hover { background: var(--surface-2); border-color: var(--accent); }
+  .icon-btn.del:hover { border-color: #F5C0C4; background: #FFF5F6; }
+
+  /* ─── Empty ─── */
+  .empty { text-align: center; padding: 3.5rem 2rem; color: var(--text-3); }
+  .empty-icon { font-size: 2.4rem; margin-bottom: .8rem; opacity: .4; }
+  .empty-title { font-size: .92rem; font-weight: 500; color: var(--text-2); margin-bottom: .3rem; }
+  .empty-sub { font-size: .8rem; }
+
+  /* ─── Modal ─── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(30,22,14,.32); backdrop-filter: blur(5px);
+    align-items: center; justify-content: center; padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface); border-radius: var(--r-lg);
+    border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(100,80,55,.16);
+    width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+    animation: fadeUp .2s ease;
+  }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.3rem 1.65rem; border-bottom: 1px solid var(--border);
+  }
+  .modal-title { font-family: 'Noto Serif SC', serif; font-size: 1rem; font-weight: 600; color: var(--text); }
+  .modal-close {
+    width: 29px; height: 29px; border-radius: 50%;
+    border: none; background: var(--surface-2); cursor: pointer;
+    font-size: .95rem; color: var(--text-2); display: flex;
+    align-items: center; justify-content: center; transition: all .14s;
+  }
+  .modal-close:hover { background: var(--accent-bg); color: var(--accent-dark); }
+  .modal-body { padding: 1.4rem 1.65rem; }
+  .modal-foot {
+    padding: .9rem 1.65rem; display: flex; justify-content: flex-end; gap: .6rem;
+    border-top: 1px solid var(--border);
+    background: var(--bg); border-radius: 0 0 var(--r-lg) var(--r-lg);
+  }
+  .form-group { margin-bottom: .95rem; }
+  .form-label { display: block; font-size: .76rem; font-weight: 500; color: var(--text-2); margin-bottom: .35rem; }
+  .form-control {
+    width: 100%; padding: .52rem .85rem;
+    border: 1px solid var(--border-2); border-radius: var(--r);
+    background: var(--bg); color: var(--text);
+    font-size: .86rem; font-family: 'Noto Sans SC', sans-serif;
+    transition: border-color .18s, box-shadow .18s;
+  }
+  .form-control:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(191,140,90,.12); background: white; }
+  textarea.form-control { min-height: 78px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
+
+  /* ─── Detail ─── */
+  .detail-block { margin-bottom: 1.1rem; }
+  .detail-label { font-size: .68rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3); margin-bottom: .38rem; }
+  .detail-content {
+    font-size: .86rem; color: var(--text); line-height: 1.75; white-space: pre-wrap;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--r); padding: .8rem .95rem;
+  }
+  .detail-improve { border-left: 3px solid var(--accent); color: var(--accent-dark); }
+
+  /* ─── Use Preview ─── */
+  .use-preview {
+    margin-top: .7rem; padding: .7rem .95rem;
+    background: var(--bg); border-radius: var(--r);
+    border: 1px solid var(--border); font-size: .86rem; color: var(--text-2);
+  }
+  .use-after { font-weight: 600; color: var(--text); font-size: .98rem; }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 680px) {
+    .navbar-inner { padding: 0 1rem; gap: 1rem; }
+    .brand-name { display: none; }
+    .page { padding: 1.25rem 1rem 3rem; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    th:nth-child(4), td:nth-child(4) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Navbar ── -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <div class="brand">
+      <span class="brand-icon">🧁</span>
+      <span class="brand-name">烘培新手大全</span>
+    </div>
+    <div class="nav-sep"></div>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="switchSection('dashboard')"><span class="nav-btn-icon">🏠</span>总览</button>
+      <button class="nav-btn" onclick="switchSection('recipes')"><span class="nav-btn-icon">📖</span>烘培日记</button>
+      <button class="nav-btn" onclick="switchSection('inventory')"><span class="nav-btn-icon">📦</span>材料工具库</button>
+    </div>
+    <div class="nav-action">
+      <button class="btn btn-primary" id="nav-add" onclick="handleAdd()" style="display:none">+ 添加</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Page ── -->
+<div class="page">
+
+  <!-- Dashboard -->
+  <div class="section active" id="sec-dashboard">
+    <div class="page-head">
+      <div>
+        <div class="page-title">总览</div>
+        <div class="page-sub">记录每一次烘培，见证自己的成长 🍰</div>
+      </div>
+    </div>
+    <div class="stats" id="dash-stats"></div>
+    <div id="dash-alert"></div>
+    <div class="sub-head">
+      <div class="sub-title">最近记录</div>
+      <button class="btn btn-ghost" style="font-size:.78rem;padding:.3rem .8rem" onclick="switchSection('recipes')">查看全部 →</button>
+    </div>
+    <div class="card-grid" id="dash-recent"></div>
+  </div>
+
+  <!-- Recipes -->
+  <div class="section" id="sec-recipes">
+    <div class="page-head">
+      <div>
+        <div class="page-title">烘培日记</div>
+        <div class="page-sub" id="recipe-sub"></div>
+      </div>
+      <button class="btn btn-primary" onclick="openRecipeModal()">+ 新增记录</button>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-input" id="r-search" type="text" placeholder="搜索名称、配方、备注…" oninput="renderRecipes()">
+    </div>
+    <div class="filter-row">
+      <span class="chip active" onclick="setFilter(this,'all')">全部</span>
+      <span class="chip" onclick="setFilter(this,'cake')">🎂 蛋糕</span>
+      <span class="chip" onclick="setFilter(this,'bread')">🍞 面包</span>
+      <span class="chip" onclick="setFilter(this,'cookie')">🍪 饼干</span>
+      <span class="chip" onclick="setFilter(this,'other')">✨ 其他</span>
+    </div>
+    <div class="card-grid" id="recipe-grid"></div>
+  </div>
+
+  <!-- Inventory -->
+  <div class="section" id="sec-inventory">
+    <div class="page-head">
+      <div>
+        <div class="page-title">材料工具库</div>
+        <div class="page-sub">记录库存，追踪每次消耗</div>
+      </div>
+      <button class="btn btn-primary" onclick="openInvModal()">+ 添加物品</button>
+    </div>
+    <div class="stats" id="inv-stats" style="grid-template-columns:repeat(3,1fr)"></div>
+    <div id="inv-alert"></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>名称</th><th>分类</th><th>当前库存</th>
+          <th>总量</th><th>单位</th><th>操作</th>
+        </tr></thead>
+        <tbody id="inv-body"></tbody>
+      </table>
+      <div class="empty" id="inv-empty" style="display:none">
+        <div class="empty-icon">📦</div>
+        <div class="empty-title">库存为空</div>
+        <div class="empty-sub">点击右上角"添加物品"开始记录</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── Modals ── -->
+
+<!-- Recipe -->
+<div class="modal-overlay" id="modal-recipe">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="recipe-modal-title">新增烘培记录</div>
+      <button class="modal-close" onclick="closeModal('modal-recipe')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">名称 *</label><input class="form-control" id="r-name" placeholder="如：草莓戚风蛋糕"></div>
+        <div class="form-group"><label class="form-label">类型</label>
+          <select class="form-control" id="r-type">
+            <option value="cake">🎂 蛋糕</option><option value="bread">🍞 面包</option>
+            <option value="cookie">🍪 饼干</option><option value="other">✨ 其他</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">制作日期</label><input class="form-control" type="date" id="r-date"></div>
+        <div class="form-group"><label class="form-label">自评分（1–5 ⭐）</label><input class="form-control" type="number" id="r-rating" min="1" max="5" placeholder="4"></div>
+      </div>
+      <div class="form-group"><label class="form-label">参考教程 / 来源</label><input class="form-control" id="r-tutorial" placeholder="YouTube 链接、书名、公众号…"></div>
+      <div class="form-group"><label class="form-label">配方 & 步骤</label><textarea class="form-control" id="r-recipe" style="min-height:100px" placeholder="原材料用量和制作步骤…"></textarea></div>
+      <div class="form-group"><label class="form-label">注意细节</label><textarea class="form-control" id="r-notes" placeholder="关键操作点、踩过的坑…"></textarea></div>
+      <div class="form-group"><label class="form-label">改进方向</label><textarea class="form-control" id="r-improve" placeholder="下次想调整或尝试的地方…"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-recipe')">取消</button>
+      <button class="btn btn-primary" onclick="saveRecipe()">保存记录</button>
+    </div>
+  </div>
+</div>
+
+<!-- Detail -->
+<div class="modal-overlay" id="modal-detail">
+  <div class="modal" style="max-width:600px">
+    <div class="modal-head">
+      <div class="modal-title" id="detail-title"></div>
+      <button class="modal-close" onclick="closeModal('modal-detail')">✕</button>
+    </div>
+    <div class="modal-body" id="detail-body"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-detail')">关闭</button>
+      <button class="btn btn-primary" id="detail-edit-btn">编辑记录</button>
+    </div>
+  </div>
+</div>
+
+<!-- Inventory -->
+<div class="modal-overlay" id="modal-inv">
+  <div class="modal" style="max-width:450px">
+    <div class="modal-head">
+      <div class="modal-title" id="inv-modal-title">添加物品</div>
+      <button class="modal-close" onclick="closeModal('modal-inv')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">名称 *</label><input class="form-control" id="i-name" placeholder="如：低筋面粉"></div>
+        <div class="form-group"><label class="form-label">分类</label>
+          <select class="form-control" id="i-cat">
+            <option value="ingredient">食材 / 原材料</option>
+            <option value="tool">烘培工具</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">初始库存量 *</label><input class="form-control" type="number" id="i-total" placeholder="500" min="0" step="any"></div>
+        <div class="form-group"><label class="form-label">单位</label><input class="form-control" id="i-unit" placeholder="g / ml / 个 / 套"></div>
+      </div>
+      <div class="form-group"><label class="form-label">备注（品牌、规格等）</label><input class="form-control" id="i-note" placeholder="总统无盐黄油 / 6寸不粘模…"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-inv')">取消</button>
+      <button class="btn btn-primary" onclick="saveInventory()">确认添加</button>
+    </div>
+  </div>
+</div>
+
+<!-- Use -->
+<div class="modal-overlay" id="modal-use">
+  <div class="modal" style="max-width:370px">
+    <div class="modal-head">
+      <div class="modal-title">记录消耗</div>
+      <button class="modal-close" onclick="closeModal('modal-use')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:.86rem;color:var(--text-2);margin-bottom:.9rem" id="use-info"></div>
+      <div class="form-group"><label class="form-label">消耗数量</label><input class="form-control" type="number" id="use-amount" min="0" step="any" placeholder="0" oninput="previewUse()"></div>
+      <div class="use-preview" id="use-preview" style="display:none"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-use')">取消</button>
+      <button class="btn btn-primary" onclick="confirmUse()">确认消耗</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let recipes = [], inventory = [];
+let filter = 'all', editRIdx = -1, useIdx = -1, curSection = 'dashboard';
+
+const TL = { cake:'蛋糕', bread:'面包', cookie:'饼干', other:'其他' };
+const TB = { cake:'b-cake', bread:'b-bread', cookie:'b-cookie', other:'b-other' };
+const TS = { cake:'s-cake', bread:'s-bread', cookie:'s-cookie', other:'s-other' };
+
+function save() {
+  localStorage.setItem('bk2_r', JSON.stringify(recipes));
+  localStorage.setItem('bk2_i', JSON.stringify(inventory));
+}
+function load() {
+  try { const r = localStorage.getItem('bk2_r'), i = localStorage.getItem('bk2_i'); if(r) recipes=JSON.parse(r); if(i) inventory=JSON.parse(i); } catch(e){}
+  if (!recipes.length) recipes = [
+    { name:'草莓戚风蛋糕', type:'cake', date:'2025-04-20', tutorial:'YouTube · 君之烘焙笔记',
+      recipe:'低筋面粉 80g\n鸡蛋 4个（蛋黄蛋白分离）\n细砂糖 60g（蛋黄20g + 蛋白40g）\n牛奶 50ml\n植物油 40ml\n草莓适量',
+      notes:'蛋白需打至湿性发泡；翻拌用切拌法，不可画圈以防消泡；出炉后立刻倒扣冷却至少1小时。',
+      improve:'下次糖量减5g；草莓切小丁拌入面糊中；考虑用草莓粉替代部分面粉增色增香。', rating:4 },
+  ];
+  if (!inventory.length) inventory = [
+    { name:'低筋面粉', cat:'ingredient', total:500, current:420, unit:'g', note:'日清牌' },
+    { name:'细砂糖', cat:'ingredient', total:1000, current:760, unit:'g', note:'' },
+    { name:'无盐黄油', cat:'ingredient', total:250, current:85, unit:'g', note:'总统牌' },
+    { name:'鸡蛋', cat:'ingredient', total:30, current:22, unit:'个', note:'' },
+    { name:'淡奶油', cat:'ingredient', total:200, current:40, unit:'ml', note:'安佳' },
+    { name:'6寸蛋糕模', cat:'tool', total:2, current:2, unit:'个', note:'不粘涂层' },
+    { name:'电子秤', cat:'tool', total:1, current:1, unit:'台', note:'0.1g 精度' },
+  ];
+}
+
+function switchSection(name) {
+  curSection = name;
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach((b, i) => b.classList.toggle('active', ['dashboard','recipes','inventory'][i] === name));
+  const btn = document.getElementById('nav-add');
+  btn.style.display = name === 'dashboard' ? 'none' : '';
+  btn.textContent = name === 'recipes' ? '+ 新增记录' : '+ 添加物品';
+  if (name === 'dashboard') renderDash();
+  if (name === 'recipes') renderRecipes();
+  if (name === 'inventory') renderInventory();
+}
+function handleAdd() {
+  if (curSection === 'recipes') openRecipeModal();
+  if (curSection === 'inventory') openInvModal();
+}
+
+function stars(n) { return n ? '⭐'.repeat(Math.min(5,n)) : ''; }
+
+function cardHTML(r, idx, foot=true) {
+  return `<div class="recipe-card" onclick="openDetail(${idx})">
+    <div class="card-stripe ${TS[r.type]||'s-other'}"></div>
+    <div class="card-body">
+      <div class="card-top">
+        <div class="card-name">${r.name}</div>
+        <div class="card-date">${r.date||''}</div>
+      </div>
+      <div class="card-badges">
+        <span class="badge ${TB[r.type]||'b-other'}">${TL[r.type]||'其他'}</span>
+        ${r.rating?`<span class="badge" style="background:var(--bg);color:var(--text-3)">${stars(r.rating)}</span>`:''}
+      </div>
+      ${r.notes?`<div class="card-notes">${r.notes.slice(0,72)}${r.notes.length>72?'…':''}</div>`:''}
+      ${r.improve?`<div class="card-improve">↗ ${r.improve.slice(0,58)}${r.improve.length>58?'…':''}</div>`:''}
+    </div>
+    ${foot?`<div class="card-foot" onclick="event.stopPropagation()">
+      <button class="foot-btn" onclick="openRecipeModal(${idx})">编辑</button>
+      <button class="foot-btn del" onclick="deleteRecipe(${idx})">删除</button>
+    </div>`:''}
+  </div>`;
+}
+
+function renderDash() {
+  const total = recipes.length;
+  const mon = recipes.filter(r=>r.date&&r.date.startsWith(new Date().toISOString().slice(0,7))).length;
+  const rated = recipes.filter(r=>r.rating);
+  const avg = rated.length?(rated.reduce((a,r)=>a+r.rating,0)/rated.length).toFixed(1):'—';
+  const low = inventory.filter(i=>i.cat==='ingredient'&&i.total>0&&i.current/i.total<0.3);
+  document.getElementById('dash-stats').innerHTML = `
+    <div class="stat-card"><div class="stat-label">累计记录</div><div class="stat-value">${total}</div><div class="stat-sub">条烘培日记</div></div>
+    <div class="stat-card"><div class="stat-label">本月记录</div><div class="stat-value">${mon}</div><div class="stat-sub">${new Date().getMonth()+1} 月</div></div>
+    <div class="stat-card"><div class="stat-label">平均评分</div><div class="stat-value">${avg}</div><div class="stat-sub">满分 5 分</div></div>
+    <div class="stat-card" style="cursor:pointer" onclick="switchSection('inventory')">
+      <div class="stat-label">需要补货</div>
+      <div class="stat-value" style="color:${low.length?'var(--accent)':'var(--sage)'}">${low.length}</div>
+      <div class="stat-sub">种食材不足</div>
+    </div>`;
+  document.getElementById('dash-alert').innerHTML = low.length
+    ? `<div class="alert">⚠️ &nbsp;<div><strong>库存提醒：</strong>${low.map(i=>`${i.name}（剩余 ${i.current} ${i.unit}）`).join('、')} 库存偏低，建议补货。</div></div>` : '';
+  const rg = document.getElementById('dash-recent');
+  rg.innerHTML = recipes.length
+    ? recipes.slice(0,3).map((r,i)=>cardHTML(r,i,false)).join('')
+    : `<div class="empty"><div class="empty-icon">📖</div><div class="empty-title">还没有记录</div><div class="empty-sub">去"烘培日记"添加第一条吧</div></div>`;
+}
+
+function setFilter(el, f) {
+  filter = f;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderRecipes();
+}
+function renderRecipes() {
+  const q = (document.getElementById('r-search')?.value||'').toLowerCase();
+  const list = recipes.filter(r => {
+    const mq = !q||[r.name,r.recipe,r.notes,r.improve].some(s=>(s||'').toLowerCase().includes(q));
+    return mq && (filter==='all'||r.type===filter);
+  });
+  document.getElementById('recipe-sub').textContent = `共 ${list.length} 条记录`;
+  document.getElementById('recipe-grid').innerHTML = list.length
+    ? list.map(r=>cardHTML(r,recipes.indexOf(r),true)).join('')
+    : `<div class="empty"><div class="empty-icon">🔍</div><div class="empty-title">没有找到匹配记录</div><div class="empty-sub">换个关键词，或点上方按钮新增</div></div>`;
+}
+
+function openRecipeModal(idx=-1) {
+  editRIdx = idx;
+  const r = idx>=0?recipes[idx]:{};
+  document.getElementById('recipe-modal-title').textContent = idx>=0?'编辑烘培记录':'新增烘培记录';
+  document.getElementById('r-name').value = r.name||'';
+  document.getElementById('r-type').value = r.type||'cake';
+  document.getElementById('r-date').value = r.date||new Date().toISOString().slice(0,10);
+  document.getElementById('r-rating').value = r.rating||'';
+  document.getElementById('r-tutorial').value = r.tutorial||'';
+  document.getElementById('r-recipe').value = r.recipe||'';
+  document.getElementById('r-notes').value = r.notes||'';
+  document.getElementById('r-improve').value = r.improve||'';
+  document.getElementById('modal-recipe').classList.add('open');
+}
+function saveRecipe() {
+  const name = document.getElementById('r-name').value.trim();
+  if (!name) { alert('请填写名称'); return; }
+  const obj = { name, type:document.getElementById('r-type').value, date:document.getElementById('r-date').value,
+    rating:parseInt(document.getElementById('r-rating').value)||0,
+    tutorial:document.getElementById('r-tutorial').value.trim(),
+    recipe:document.getElementById('r-recipe').value.trim(),
+    notes:document.getElementById('r-notes').value.trim(),
+    improve:document.getElementById('r-improve').value.trim() };
+  if (editRIdx>=0) recipes[editRIdx]=obj; else recipes.unshift(obj);
+  save(); closeModal('modal-recipe'); renderRecipes();
+  if (curSection==='dashboard') renderDash();
+}
+function deleteRecipe(idx) {
+  if (!confirm('确定删除这条记录？')) return;
+  recipes.splice(idx,1); save(); renderRecipes();
+  if (curSection==='dashboard') renderDash();
+}
+function openDetail(idx) {
+  const r = recipes[idx];
+  document.getElementById('detail-title').textContent = r.name;
+  document.getElementById('detail-edit-btn').onclick = ()=>{ closeModal('modal-detail'); openRecipeModal(idx); };
+  let h = `<div style="display:flex;gap:.55rem;align-items:center;margin-bottom:1.1rem;flex-wrap:wrap">
+    <span class="badge ${TB[r.type]||'b-other'}" style="font-size:.72rem;padding:.2rem .7rem">${TL[r.type]||'其他'}</span>
+    ${r.date?`<span style="font-size:.8rem;color:var(--text-3)">📅 ${r.date}</span>`:''}
+    ${r.rating?`<span style="font-size:.85rem">${stars(r.rating)} ${r.rating}/5</span>`:''}
+  </div>`;
+  if(r.tutorial) h+=`<div class="detail-block"><div class="detail-label">参考教程</div><div class="detail-content">${r.tutorial}</div></div>`;
+  if(r.recipe)   h+=`<div class="detail-block"><div class="detail-label">配方 & 步骤</div><div class="detail-content">${r.recipe}</div></div>`;
+  if(r.notes)    h+=`<div class="detail-block"><div class="detail-label">注意细节</div><div class="detail-content">${r.notes}</div></div>`;
+  if(r.improve)  h+=`<div class="detail-block"><div class="detail-label">改进方向</div><div class="detail-content detail-improve">${r.improve}</div></div>`;
+  document.getElementById('detail-body').innerHTML = h;
+  document.getElementById('modal-detail').classList.add('open');
+}
+
+function renderInventory() {
+  const body = document.getElementById('inv-body');
+  const ingr = inventory.filter(i=>i.cat==='ingredient');
+  const tools = inventory.filter(i=>i.cat==='tool');
+  const low = ingr.filter(i=>i.total>0&&i.current/i.total<0.3);
+  document.getElementById('inv-stats').innerHTML = `
+    <div class="stat-card"><div class="stat-label">食材种类</div><div class="stat-value">${ingr.length}</div><div class="stat-sub">种原材料</div></div>
+    <div class="stat-card"><div class="stat-label">烘培工具</div><div class="stat-value">${tools.length}</div><div class="stat-sub">件工具</div></div>
+    <div class="stat-card"><div class="stat-label">需要补货</div>
+      <div class="stat-value" style="color:${low.length?'var(--accent)':'var(--sage)'}">${low.length}</div>
+      <div class="stat-sub">种食材不足</div></div>`;
+  document.getElementById('inv-alert').innerHTML = low.length
+    ? `<div class="alert" style="margin-bottom:1.25rem">⚠️ &nbsp;<div><strong>建议补货：</strong>${low.map(i=>`${i.name}（${i.current}/${i.total} ${i.unit}）`).join('、')}</div></div>` : '';
+  const empty = document.getElementById('inv-empty');
+  if (!inventory.length) { body.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  body.innerHTML = inventory.map((item,i)=>{
+    const pct = item.total>0?item.current/item.total:1;
+    const fc = pct>.4?'f-ok':pct>.1?'f-low':'f-out';
+    return `<tr>
+      <td><div class="inv-name">${item.name}</div>${item.note?`<div class="inv-note">${item.note}</div>`:''}</td>
+      <td><span class="cat-pill cat-${item.cat}">${item.cat==='ingredient'?'食材':'工具'}</span></td>
+      <td><div class="stock-wrap"><div class="stock-bg"><div class="stock-fill ${fc}" style="width:${Math.round(Math.min(1,pct)*100)}%"></div></div><span class="stock-num">${item.current}</span></div></td>
+      <td style="color:var(--text-2)">${item.total}</td>
+      <td style="color:var(--text-2)">${item.unit}</td>
+      <td><div class="row-actions">
+        ${item.cat==='ingredient'?`<button class="icon-btn" onclick="openUseModal(${i})" title="消耗">🥄</button>`:''}
+        <button class="icon-btn" onclick="openEditInv(${i})" title="编辑">✏️</button>
+        <button class="icon-btn del" onclick="deleteInv(${i})" title="删除">🗑</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+}
+function openInvModal(ei=-1) {
+  const item = ei>=0?inventory[ei]:{};
+  document.getElementById('inv-modal-title').textContent = ei>=0?'编辑物品':'添加物品';
+  document.getElementById('i-name').value = item.name||'';
+  document.getElementById('i-cat').value = item.cat||'ingredient';
+  document.getElementById('i-total').value = ei>=0?item.total:'';
+  document.getElementById('i-unit').value = item.unit||'';
+  document.getElementById('i-note').value = item.note||'';
+  document.getElementById('modal-inv').dataset.ei = ei;
+  document.getElementById('modal-inv').classList.add('open');
+}
+function openEditInv(idx) { openInvModal(idx); }
+function saveInventory() {
+  const name = document.getElementById('i-name').value.trim();
+  const total = parseFloat(document.getElementById('i-total').value);
+  if (!name) { alert('请填写名称'); return; }
+  if (isNaN(total)||total<0) { alert('请填写有效库存量'); return; }
+  const ei = parseInt(document.getElementById('modal-inv').dataset.ei);
+  if (ei>=0) {
+    const old = inventory[ei];
+    inventory[ei] = {...old, name, total, current:Math.max(0,old.current+(total-old.total)),
+      cat:document.getElementById('i-cat').value, unit:document.getElementById('i-unit').value.trim(),
+      note:document.getElementById('i-note').value.trim()};
+  } else {
+    inventory.push({name, cat:document.getElementById('i-cat').value, total, current:total,
+      unit:document.getElementById('i-unit').value.trim(), note:document.getElementById('i-note').value.trim()});
+  }
+  save(); closeModal('modal-inv'); renderInventory();
+}
+function deleteInv(i) {
+  if (!confirm(`确定删除「${inventory[i].name}」？`)) return;
+  inventory.splice(i,1); save(); renderInventory();
+}
+function openUseModal(i) {
+  useIdx = i;
+  const item = inventory[i];
+  document.getElementById('use-info').innerHTML = `<strong>${item.name}</strong>&emsp;当前剩余：<strong>${item.current} ${item.unit}</strong>`;
+  document.getElementById('use-amount').value = '';
+  document.getElementById('use-preview').style.display = 'none';
+  document.getElementById('modal-use').classList.add('open');
+}
+function previewUse() {
+  const item = inventory[useIdx]; if(!item) return;
+  const amt = parseFloat(document.getElementById('use-amount').value)||0;
+  const after = Math.round((item.current-amt)*100)/100;
+  const p = document.getElementById('use-preview');
+  p.style.display = 'block';
+  p.innerHTML = after<0
+    ? `<span style="color:#B03030">⚠ 超出当前库存（${item.current} ${item.unit}）</span>`
+    : `消耗后剩余：<span class="use-after">${after} ${item.unit}</span>（${item.total>0?Math.round(after/item.total*100):100}%）`;
+}
+function confirmUse() {
+  const item = inventory[useIdx];
+  const amt = parseFloat(document.getElementById('use-amount').value)||0;
+  if (amt<=0) { alert('请输入有效消耗量'); return; }
+  if (amt>item.current) { alert('消耗量超出当前库存'); return; }
+  item.current = Math.round((item.current-amt)*100)/100;
+  save(); closeModal('modal-use'); renderInventory();
+  if (curSection==='dashboard') renderDash();
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if(e.target===o) o.classList.remove('open'); });
+});
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape') document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open'));
+});
+
+load(); renderDash();
+</script>
+</body>
+</html>
